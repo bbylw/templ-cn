@@ -315,38 +315,7 @@ npm run build`,
   });
 
   // =========================================================================
-  // 2. 主题切换逻辑 (better-ui 无闪烁重绘抑制)
-  // =========================================================================
-  const themeToggle = document.getElementById('themeToggle');
-  const htmlRoot = document.documentElement;
-
-  const savedTheme = localStorage.getItem('templ-theme') || 'dark';
-  htmlRoot.setAttribute('data-theme', savedTheme);
-
-  themeToggle?.addEventListener('click', () => {
-    // 注入全局瞬态样式抑制全页面元素颜色过渡涂抹
-    const css = document.createElement('style');
-    css.appendChild(
-      document.createTextNode(
-        '*,*::before,*::after{-webkit-transition:none!important;-moz-transition:none!important;-o-transition:none!important;-ms-transition:none!important;transition:none!important}'
-      )
-    );
-    document.head.appendChild(css);
-
-    const cur = htmlRoot.getAttribute('data-theme');
-    const next = cur === 'light' ? 'dark' : 'light';
-    htmlRoot.setAttribute('data-theme', next);
-    localStorage.setItem('templ-theme', next);
-
-    // 强制触发一次重排后在下一帧释放
-    window.getComputedStyle(css).opacity;
-    requestAnimationFrame(() => {
-      document.head.removeChild(css);
-    });
-  });
-
-  // =========================================================================
-  // 3. 全局 Toast 提示
+  // 2. 全局 Toast 提示
   // =========================================================================
   const toast = document.getElementById('toastNotification');
   const toastMsg = document.getElementById('toastMsg');

@@ -1,19 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>templ - 为 Go 量身打造的 HTML 模板语言</title>
   <meta name="description" content="templ 是为 Go 语言量身定制的现代化 HTML 模板语言，具备编译期静态类型安全、原生零反射极速渲染与出色的专有 IDE LSP 工具链。本站提供完整的 README 16 项工程任务拓扑图谱、交互式组件沙盒与基准性能测试。">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('templ-theme');
-        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-      } catch (e) {}
-    })();
-  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -59,11 +51,6 @@
         <button class="util-btn term-toggle-btn" id="terminalDrawerBtn" title="开关底部终端 (Ctrl+`)" aria-label="开关底部终端">
           <svg class="icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
           <span>终端</span>
-        </button>
-
-        <button class="util-btn theme-btn" id="themeToggle" title="切换深浅主题" aria-label="切换主题">
-          <svg class="icon sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          <svg class="icon moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
         </button>
 
         <a href="https://github.com/a-h/templ" target="_blank" rel="noopener noreferrer" class="util-btn icon-only" title="GitHub 源码仓库">

@@ -1,7 +1,7 @@
 /* ==========================================================================
-   templ 中文官方指南 · 工程工作台设计系统
+   templ 中文官方指南 · 工程工作台设计系统（纯暗色主题）
    - 核心美学：暗夜深空 (Obsidian Void) + 微光漫反射 + 极致纤细边缘 (Hairline)
-   - 品牌主色：Go 官方青蓝 (#00add8 / 亮色 #007d9c) + 钛白高光 (#ffffff)
+   - 品牌主色：Go 官方青蓝 (#00add8) + 钛白高光 (#ffffff)
    - 材质层次：0.06~0.1 纤细边框 + 内嵌高光 (Specular Inset) + 玻璃拟态 (Glassmorphism)
    - 排版系统：紧凑字距 (-0.03em) + 高对比度文字 + Tabular 精密数字
    - 交互基因：键盘优先 (⌘K / 1-4 / `) + 胶囊控制器 (Pill Segments) + 微质感反馈
@@ -94,62 +94,6 @@
   --t-fast: 0.15s cubic-bezier(0.16, 1, 0.3, 1);
   --t-normal: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
-/* 亮色模式：Linear Minimalist Light */
-html[data-theme="light"] {
-  --bg-app: #fafafa;
-  --bg-app-subtle: #f4f5f6;
-  --bg-surface: #ffffff;
-  --bg-surface-elevated: #f0f1f3;
-  --bg-surface-hover: #e8e9ec;
-  --bg-panel: #fcfcfd;
-  --bg-glass: rgba(255, 255, 255, 0.85);
-  --bg-glass-card: rgba(0, 0, 0, 0.015);
-  --bg-glass-hover: rgba(0, 0, 0, 0.035);
-
-  --border-subtle: rgba(0, 0, 0, 0.06);
-  --border-medium: rgba(0, 0, 0, 0.1);
-  --border-strong: rgba(0, 0, 0, 0.2);
-  --border-active: var(--brand-primary);
-
-  --text-primary: #121316;
-  --text-secondary: #5e6470;
-  --text-muted: #8a8f98;
-  --text-white: #ffffff;
-
-  --brand-blue: #007d9c;
-  --brand-blue-hover: #006680;
-  --brand-blue-glow: rgba(0, 125, 156, 0.18);
-  --brand-blue-subtle: rgba(0, 125, 156, 0.08);
-  --linear-brand: #007d9c;
-  --linear-brand-hover: #006680;
-  --linear-brand-glow: rgba(0, 125, 156, 0.18);
-  --linear-brand-subtle: rgba(0, 125, 156, 0.08);
-  --brand-primary: #007d9c;
-  --brand-hover: #006680;
-  --brand-glow: rgba(0, 125, 156, 0.18);
-  --brand-subtle: rgba(0, 125, 156, 0.08);
-  --brand-accent: #007d9c;
-  /* 亮色主题下深青底保持白字 */
-  --brand-ink: #ffffff;
-
-  --code-bg: #0d0f15;
-  --code-text: #e2e8f0;
-  --syn-kw: #007d9c;   /* 品牌深青关键字 */
-  --syn-fn: #0f172a;   /* 沉稳深色函数名 */
-  --syn-str: #0284c7;  /* 柔和深蓝字符串 */
-  --syn-type: #334155; /* 中性深灰类型 */
-  --syn-tag: #007d9c;  /* 标签深青 */
-  --syn-attr: #64748b; /* 次要属性灰 */
-  --syn-comm: #94a3b8; /* 注释浅灰 */
-
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 6px 20px -3px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 20px 48px -10px rgba(0, 0, 0, 0.12);
-  --shadow-cockpit: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 20px 60px -15px rgba(0, 0, 0, 0.15);
-  --specular-top: inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
-}
-
 /* --------------------------------------------------------------------------
    2. 基础重置与环境光幕 (Linear Environment Atmosphere)
    -------------------------------------------------------------------------- */
@@ -272,10 +216,6 @@ code, kbd {
   font-variant-numeric: tabular-nums;
 }
 
-/* 页面主题切换瞬态过渡抑制 */
-.theme-switching, .theme-switching *, .theme-switching *::before, .theme-switching *::after {
-  transition: none !important;
-}
 
 /* --------------------------------------------------------------------------
    标准触感按钮系统 (Tactile Button Architecture)
@@ -339,32 +279,6 @@ code, kbd {
   border-color: var(--border-strong);
   color: #ffffff;
 }
-
-html[data-theme="light"] .btn-primary {
-  background: var(--linear-brand);
-  color: #ffffff;
-  border-color: transparent;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
-}
-
-html[data-theme="light"] .btn-primary:hover {
-  background: var(--linear-brand-hover);
-  box-shadow: 0 2px 10px rgba(0, 125, 156, 0.3);
-}
-
-html[data-theme="light"] .btn-secondary {
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.12);
-  color: #1e293b;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-}
-
-html[data-theme="light"] .btn-secondary:hover {
-  background: #f8fafc;
-  border-color: rgba(0, 0, 0, 0.2);
-  color: #0f172a;
-}
-
 /* --------------------------------------------------------------------------
    3. 顶部微光应用导航栏 (Linear Top Navigation Bar)
    -------------------------------------------------------------------------- */
@@ -503,12 +417,7 @@ html[data-theme="light"] .btn-secondary:hover {
   border-radius: var(--radius-sm);
 }
 
-.theme-btn .sun-icon { display: none; }
-.theme-btn .moon-icon { display: block; }
-html[data-theme="light"] .theme-btn .sun-icon { display: block; }
-html[data-theme="light"] .theme-btn .moon-icon { display: none; }
-
-/* Linear 风格白色胶囊按钮 (Signature White Pill) */
+/* 白色胶囊按钮 (Signature White Pill) */
 .cta-pill-btn {
   display: inline-flex;
   align-items: center;
@@ -609,262 +518,6 @@ html[data-theme="light"] .theme-btn .moon-icon { display: none; }
     flex: 1 0 auto;
   }
 }
-
-/* 亮色模式导航栏与核心控件精细适配 (Linear Light Mode Polish) */
-html[data-theme="light"] .app-header {
-  background: rgba(250, 250, 250, 0.92);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-html[data-theme="light"] .brand-title {
-  color: #121316;
-}
-
-html[data-theme="light"] .version-tag {
-  background: rgba(0, 0, 0, 0.05);
-  border-color: rgba(0, 0, 0, 0.08);
-  color: #5e6470;
-}
-
-html[data-theme="light"] .view-mode-selector {
-  background: rgba(0, 0, 0, 0.05);
-  border-color: rgba(0, 0, 0, 0.08);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
-}
-
-html[data-theme="light"] .mode-tab {
-  color: #5e6470;
-}
-
-html[data-theme="light"] .mode-tab:hover {
-  color: #121316;
-  background: rgba(0, 0, 0, 0.04);
-}
-
-html[data-theme="light"] .mode-tab.active {
-  background: #ffffff;
-  color: #121316;
-  font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
-}
-
-html[data-theme="light"] .util-btn {
-  background: rgba(0, 0, 0, 0.04);
-  border-color: rgba(0, 0, 0, 0.08);
-  color: #121316;
-}
-
-html[data-theme="light"] .util-btn:hover {
-  background: rgba(0, 0, 0, 0.08);
-  border-color: rgba(0, 0, 0, 0.16);
-  color: #000000;
-}
-
-html[data-theme="light"] .util-btn kbd {
-  background: rgba(0, 0, 0, 0.06);
-  border-color: rgba(0, 0, 0, 0.1);
-  color: #5e6470;
-}
-
-html[data-theme="light"] .cta-pill-btn {
-  background: #121316;
-  color: #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-
-html[data-theme="light"] .cta-pill-btn:hover {
-  background: #000000;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-}
-
-html[data-theme="light"] .preview-mode-toggles {
-  background: rgba(0, 0, 0, 0.05);
-}
-
-html[data-theme="light"] .preview-sub-tab {
-  color: #5e6470;
-}
-
-html[data-theme="light"] .preview-sub-tab:hover {
-  color: #121316;
-}
-
-html[data-theme="light"] .preview-sub-tab.active {
-  background: #ffffff;
-  color: #121316;
-  font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
-html[data-theme="light"] .btn-linear-primary {
-  background: #121316;
-  color: #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-
-html[data-theme="light"] .btn-linear-primary:hover {
-  background: #000000;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-}
-
-html[data-theme="light"] .linear-install-box {
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.08);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-}
-
-html[data-theme="light"] .box-copy-btn {
-  background: rgba(0, 0, 0, 0.04);
-  border-color: rgba(0, 0, 0, 0.08);
-  color: #5e6470;
-}
-
-html[data-theme="light"] .box-copy-btn:hover {
-  background: rgba(0, 0, 0, 0.08);
-  color: #121316;
-}
-
-html[data-theme="light"] .executive-meta-ribbon {
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.08);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-}
-
-html[data-theme="light"] .table-filter-pills {
-  background: rgba(0, 0, 0, 0.04);
-  border-color: rgba(0, 0, 0, 0.08);
-}
-
-html[data-theme="light"] .t-pill {
-  color: #5e6470;
-}
-
-html[data-theme="light"] .t-pill:hover {
-  color: #121316;
-}
-
-html[data-theme="light"] .t-pill.active {
-  background: #121316;
-  color: #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
-}
-
-html[data-theme="light"] .t-pill .pill-count {
-  background: rgba(0, 0, 0, 0.06);
-  color: #5e6470;
-}
-
-html[data-theme="light"] .t-pill.active .pill-count {
-  background: rgba(255, 255, 255, 0.2);
-  color: #ffffff;
-}
-
-html[data-theme="light"] .linear-bento-card {
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.08);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-}
-
-html[data-theme="light"] .linear-bento-card:hover {
-  border-color: rgba(0, 0, 0, 0.18);
-  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.08);
-}
-
-html[data-theme="light"] .tasks-table-container {
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.08);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
-}
-
-html[data-theme="light"] .tasks-data-table th {
-  background: #f8f9fa;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-  color: #8a8f98;
-}
-
-html[data-theme="light"] .tasks-data-table td {
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-}
-
-html[data-theme="light"] .linear-issue-row:hover {
-  background-color: #f5f6f8;
-}
-
-html[data-theme="light"] .linear-cmd-snippet {
-  background: #f4f5f6;
-  border-color: rgba(0, 0, 0, 0.08);
-  color: #121316;
-}
-
-html[data-theme="light"] .linear-action-pill {
-  background: rgba(0, 0, 0, 0.04);
-  border-color: rgba(0, 0, 0, 0.08);
-  color: #5e6470;
-}
-
-html[data-theme="light"] .linear-action-pill:hover {
-  background: rgba(0, 0, 0, 0.08);
-  color: #121316;
-}
-
-html[data-theme="light"] .onboarding-step {
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.08);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-}
-
-html[data-theme="light"] .step-code {
-  background: #f4f5f6;
-  border-color: rgba(0, 0, 0, 0.08);
-  color: #121316;
-}
-
-html[data-theme="light"] .app-footer {
-  background: #f4f5f6;
-  border-top-color: rgba(0, 0, 0, 0.08);
-}
-
-html[data-theme="light"] .p-pill {
-  background: rgba(0, 0, 0, 0.04);
-  border-color: rgba(0, 0, 0, 0.08);
-  color: #5e6470;
-}
-
-html[data-theme="light"] .tree-node.active {
-  color: #121316;
-  background: rgba(0, 125, 156, 0.1);
-  border-color: rgba(0, 125, 156, 0.35);
-}
-
-html[data-theme="light"] .tree-node:hover {
-  color: #121316;
-  background: rgba(0, 0, 0, 0.04);
-}
-
-html[data-theme="light"] .tree-node {
-  color: #5e6470;
-}
-
-html[data-theme="light"] .studio-file-tree {
-  background: #fcfcfd;
-  border-right-color: rgba(0, 0, 0, 0.06);
-}
-
-html[data-theme="light"] .cockpit-bar {
-  background: #f8f9fa;
-  border-bottom-color: rgba(0, 0, 0, 0.06);
-}
-
-html[data-theme="light"] .editor-pane-header {
-  background: #f8f9fa;
-  border-bottom-color: rgba(0, 0, 0, 0.06);
-}
-
-html[data-theme="light"] .preview-pane-header {
-  background: #f8f9fa;
-  border-bottom-color: rgba(0, 0, 0, 0.06);
-}
-
 /* --------------------------------------------------------------------------
    4. Linear 风格英雄区 (Linear Hero Section)
    -------------------------------------------------------------------------- */
@@ -896,12 +549,6 @@ html[data-theme="light"] .preview-pane-header {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
   text-wrap: balance;
 }
-
-html[data-theme="light"] .linear-gradient-title {
-  color: var(--text-primary);
-  text-shadow: none;
-}
-
 .main-subtext {
   font-size: clamp(1rem, 1.8vw, 1.15rem);
   color: var(--text-secondary);
@@ -1496,25 +1143,11 @@ html[data-theme="light"] .linear-gradient-title {
   color: var(--text-secondary);
   border: 1px dashed var(--border-strong);
 }
-
-html[data-theme="light"] .legend-indicator.ind-down {
-  background: #f8fafc;
-  color: #64748b;
-  border: 1px dashed #cbd5e1;
-}
-
 .legend-chip {
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-secondary);
   border: 1px solid var(--border-subtle);
 }
-
-html[data-theme="light"] .legend-chip {
-  background: #f1f5f9;
-  color: #475569;
-  border-color: #e2e8f0;
-}
-
 .chip-build,
 .chip-gen,
 .chip-test,
@@ -1525,18 +1158,6 @@ html[data-theme="light"] .legend-chip {
   color: var(--text-secondary);
   border: 1px solid var(--border-subtle);
 }
-
-html[data-theme="light"] .chip-build,
-html[data-theme="light"] .chip-gen,
-html[data-theme="light"] .chip-test,
-html[data-theme="light"] .chip-rel,
-html[data-theme="light"] .chip-generate,
-html[data-theme="light"] .chip-release {
-  background: #f1f5f9;
-  color: #475569;
-  border-color: #e2e8f0;
-}
-
 .dag-pipeline-actions {
   display: flex;
   align-items: center;
@@ -2063,123 +1684,6 @@ html[data-theme="light"] .chip-release {
   justify-content: center;
   gap: 0.4rem;
 }
-
-/* 亮色模式任务流水线精细适配 (DAG Light Mode Polish) */
-html[data-theme="light"] .dag-header-bar {
-  background: rgba(0, 0, 0, 0.02);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-html[data-theme="light"] .dag-stage {
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.08);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-}
-
-html[data-theme="light"] .stage-branch-track,
-html[data-theme="light"] .stage-subgroup {
-  background: rgba(0, 0, 0, 0.02);
-  border-color: rgba(0, 0, 0, 0.06);
-}
-
-html[data-theme="light"] .branch-tag {
-  color: #5e6470;
-  border-right-color: rgba(0, 0, 0, 0.08);
-}
-
-html[data-theme="light"] .dag-node {
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.1);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-}
-
-html[data-theme="light"] .dag-node:hover {
-  background: #f8f9fa;
-  border-color: rgba(0, 0, 0, 0.2);
-}
-
-html[data-theme="light"] .dag-node .node-id {
-  color: #121316;
-}
-
-html[data-theme="light"] .dag-node .node-meta {
-  color: #6c7380;
-}
-
-html[data-theme="light"] .dag-node.active,
-html[data-theme="light"] .dag-node.node-focused {
-  background: rgba(0, 125, 156, 0.1) !important;
-  border-color: var(--linear-brand) !important;
-  box-shadow: 0 0 12px rgba(0, 125, 156, 0.3) !important;
-}
-
-html[data-theme="light"] .dag-node.active .node-id,
-html[data-theme="light"] .dag-node.node-focused .node-id {
-  color: var(--linear-brand);
-}
-
-html[data-theme="light"] .dag-node.active .node-meta,
-html[data-theme="light"] .dag-node.node-focused .node-meta {
-  color: #434cb8;
-}
-
-html[data-theme="light"] .dag-node.node-upstream {
-  background: rgba(14, 165, 233, 0.08) !important;
-  border-color: #0284c7 !important;
-}
-
-html[data-theme="light"] .dag-node.node-upstream .node-id {
-  color: #0369a1;
-}
-
-html[data-theme="light"] .dag-node.node-downstream {
-  background: rgba(0, 0, 0, 0.02) !important;
-  border: 1px dashed rgba(0, 0, 0, 0.25) !important;
-}
-
-html[data-theme="light"] .dag-node.node-downstream .node-id {
-  color: #121316;
-}
-
-html[data-theme="light"] .dag-inspector-panel {
-  background: #ffffff;
-  border-left: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-html[data-theme="light"] .inspector-title {
-  color: #121316;
-}
-
-html[data-theme="light"] .inspector-desc {
-  color: #4b5563;
-}
-
-html[data-theme="light"] .inspector-dep-matrix {
-  background: #f9fafb;
-  border-color: rgba(0, 0, 0, 0.08);
-}
-
-html[data-theme="light"] .dep-chip {
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.12);
-  color: #374151;
-}
-
-html[data-theme="light"] .dep-chip:hover {
-  background: var(--linear-brand-subtle);
-  border-color: var(--linear-brand);
-  color: var(--linear-brand);
-}
-
-html[data-theme="light"] .inspector-code-box {
-  background: #f3f4f6;
-  border-color: rgba(0, 0, 0, 0.08);
-}
-
-html[data-theme="light"] .inspector-code-box code {
-  color: #1f2937;
-}
-
 /* --------------------------------------------------------------------------
    8. 模式 3: 性能遥测基准 (Bench Telemetry)
    -------------------------------------------------------------------------- */
@@ -2342,13 +1846,6 @@ html[data-theme="light"] .inspector-code-box code {
   color: var(--text-secondary);
   border: 1px solid var(--border-subtle);
 }
-
-html[data-theme="light"] .meter-badge.alloc {
-  background: #f1f5f9;
-  color: #475569;
-  border-color: #e2e8f0;
-}
-
 .meter-diff-row {
   display: flex;
   flex-direction: column;
@@ -2379,11 +1876,6 @@ html[data-theme="light"] .meter-badge.alloc {
   overflow: hidden;
   position: relative;
 }
-
-html[data-theme="light"] .meter-bar-track {
-  background: #e2e8f0;
-}
-
 .meter-bar-bar {
   height: 100%;
   border-radius: var(--radius-full);
@@ -2401,11 +1893,6 @@ html[data-theme="light"] .meter-bar-track {
 .bg-muted {
   background: rgba(255, 255, 255, 0.16);
 }
-
-html[data-theme="light"] .bg-muted {
-  background: #94a3b8;
-}
-
 .target-num {
   font-family: var(--font-mono);
   font-size: 0.85rem;
@@ -2487,48 +1974,6 @@ html[data-theme="light"] .bg-muted {
   font-weight: 700;
   white-space: nowrap;
 }
-
-/* 亮色模式基准遥测精细适配 */
-html[data-theme="light"] .bench-control-bar {
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.08);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-}
-
-html[data-theme="light"] .tech-slider {
-  background: rgba(0, 0, 0, 0.08);
-}
-
-html[data-theme="light"] .control-stat .stat-v {
-  background: #f1f5f9;
-  border-color: rgba(0, 0, 0, 0.08);
-  color: #0369a1;
-}
-
-html[data-theme="light"] .bench-meter-card {
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.08);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-}
-
-html[data-theme="light"] .meter-bar-track {
-  background: rgba(0, 0, 0, 0.06);
-}
-
-html[data-theme="light"] .bench-takeaway-banner {
-  background: rgba(0, 125, 156, 0.06);
-  border-color: rgba(0, 125, 156, 0.25);
-}
-
-html[data-theme="light"] .t-stat-pill {
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.08);
-}
-
-html[data-theme="light"] .takeaway-ratio-badge {
-  color: #007d9c;
-}
-
 /* --------------------------------------------------------------------------
    9. 模式 4: IDE 实机演示 (IDE Live Showcase)
    -------------------------------------------------------------------------- */
@@ -2941,13 +2386,6 @@ html[data-theme="light"] .takeaway-ratio-badge {
   border: 1px solid var(--border-subtle);
   font-weight: 500;
 }
-
-html[data-theme="light"] .linear-tag-pill {
-  background: #f1f5f9;
-  color: #475569;
-  border-color: #e2e8f0;
-}
-
 .linear-issue-desc {
   color: var(--text-secondary);
   font-size: 0.825rem;
@@ -3079,25 +2517,6 @@ html[data-theme="light"] .linear-tag-pill {
   font-size: 0.75rem;
   line-height: 1.45;
 }
-
-html[data-theme="light"] .step-code-box {
-  background: #f4f5f8;
-  border-color: rgba(0, 0, 0, 0.08);
-}
-
-html[data-theme="light"] .step-code-box code {
-  color: #1e293b;
-}
-
-html[data-theme="light"] .step-copy-btn {
-  color: #64748b;
-}
-
-html[data-theme="light"] .step-copy-btn:hover {
-  color: #0f172a;
-  background: rgba(0, 0, 0, 0.06);
-}
-
 .step-copy-btn {
   position: absolute;
   top: 6px;
