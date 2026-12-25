@@ -47,7 +47,7 @@ export default defineConfig({
     {
       name: 'inject-task-index',
       transformIndexHtml(html: string) {
-        return html.replace('<!-- tasks -->', renderGroups());
+        return html.replace('<!-- tasks -->', () => renderGroups());
       },
     },
   ],
