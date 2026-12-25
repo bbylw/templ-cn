@@ -1,42 +1,52 @@
 # Product
 
-<!-- impeccable:product-schema 1 -->
-
 ## Platform
+
 web
 
 ## Stack
-delegated: Vanilla HTML5, CSS3, and modern ES6 JavaScript (Zero-dependency, instant browser load, static deployable to GitHub Pages/Vercel/Cloudflare, high accessibility and performance)
+
+vite-plus（Vite + Rolldown）构建，pnpm 管理依赖，Node 26 运行时，TypeScript 源码，零运行时第三方依赖，部署到 GitHub Pages 自定义域名 templ.ndjp.net。
 
 ## Users
-- Go 语言开发者、全栈工程师、现代 Web 服务端渲染 (SSR) 开发者
-- 需要寻找类型安全、高性能的 Go HTML 模板方案的技术团队
-- 阅读 templ 源码、进行本地开发、贡献代码或执行 CI/CD 自动化任务的开发者
+
+- 正在评估 Go 服务端渲染方案的开发者
+- 已经使用 templ、需要随时查阅上游工程任务与命令的贡献者
+- 需要向团队解释 templ 编译模型与工具链的技术负责人
 
 ## Product Purpose
-为 Go 生态中最优秀的 HTML 模板语言 `templ` 构建专属中文官方风格网站。让中国开发者不仅能迅速领略 templ “为 Go 量身打造、兼具类型安全与卓越 IDE 体验”的核心魅力，还能清晰查阅和执行 README 中记载的所有关键工程任务与开发工作流（构建、测试、代码生成、代码格式化、质量检查、发布流程等）。
+
+把 templ 的核心主张讲清楚：模板在构建时编译成普通 Go 函数，类型检查覆盖模板本身，渲染直接写入 `io.Writer`。同时把上游 README 的 21 条工程任务整理成可搜索、可复制的命令索引。
 
 ## Positioning
-不仅是一个纯粹的产品宣传落地页，更是开发者日常使用与贡献 templ 的中文工作流控制台与全景指南。真实还原 README 中的所有工程规范与命令，并提供开箱即用的交互体验（一键复制命令、任务分类检索、IDE 演示互动、代码对比预览）。
+
+不是泛化的产品落地页，而是一份写给工程师的语言说明与操作手册：先解释编译模型，再展示语法，最后给出可以直接执行的命令。
 
 ## Operating Context
-- 开发环境：Go 1.21+、templ CLI、VS Code / Neovim / GoLand LSP、终端与 CI/CD 流水线 (xc, gotestsum, goreleaser, golangci-lint)
-- 桌面及移动端全分辨率自适应浏览，支持深色与浅色模式无缝切换
+
+- 桌面与移动端浏览器，支持明暗两套主题，跟随系统偏好并记住手动选择
+- 读者可能在通读介绍，也可能带着「某个任务怎么跑」的具体问题直接跳到命令区
 
 ## Capabilities and Constraints
-- 完整包含 README.md 中定义的所有 16 个工程任务与真实 Shell 命令脚本
-- 保持技术术语准确（Go 模板语言、LSP、代码生成、覆盖率分析、模糊测试、基准测试等）
-- 严禁虚构不存在的命令或虚假基准数据，所有数据与命令完全对齐官方 README.md 与 Go 生态规范
+
+- 覆盖上游 v0.3.1118 的全部 21 条任务，命令逐字对齐 README
+- 任务支持关键词搜索、分类筛选与整段复制
+- 语法示例覆盖组件、属性、控制流与渲染
+- 不虚构命令、版本、性能数据或评测结论
+- 运行时零第三方请求
 
 ## Brand Commitments
-- 官方标识与视觉资产：templ 官方 logo、IDE 演示动图、官方 Go Reference / xc / Coverage / Report Card 徽章
-- 品牌主调：Go 经典青蓝 (Go Cyan #00ADD8 / #007D9C) 结合现代深邃科技感界面
+
+- 使用 templ 官方标识语义（大括号与竖线构成的标记）与 Go 官方青色作为强调色
+- 文案中「Agent」保持英文；链接不使用箭头字符
 
 ## Evidence on Hand
-- README.md 文件内容（任务清单、命令脚本、官方链接、文档入口 https://templ.guide）
-- 官方资产图片：https://github.com/a-h/templ/raw/main/templ.png、https://github.com/a-h/templ/raw/main/ide-demo.gif
+
+- 上游 README、go.mod 与 releases 信息（v0.3.1118，Go 1.26，MIT）
+- templ.guide、pkg.go.dev、VS Code 扩展等公开链接
 
 ## Product Principles
-1. 真实可靠：忠实于官方 README，命令可直接复制并在终端运行
-2. 开发者优先：语法高亮、即时搜索过滤、一键复制、键盘快捷键支持
-3. 极致质感：遵循前端精湛工艺与设计规范，清晰的信息层级与高可读性
+
+1. 准确优先：任何命令都能在本地直接运行
+2. 少而密：一屏之内给出判断所需的全部信息
+3. 可读性高于装饰：排版、对比度与焦点态先于动效

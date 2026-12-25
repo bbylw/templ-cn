@@ -1,0 +1,95 @@
+:root {
+  color-scheme: light;
+
+  --font-display: 'Templ Serif', 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', 'STSong', serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', 'Cascadia Code', 'Roboto Mono', Menlo, Consolas, monospace;
+
+  --paper: #f2efe7;
+  --paper-2: #eae6dc;
+  --paper-3: #e1dccf;
+
+  --ink: #14171b;
+  --ink-2: #454b53;
+  --ink-3: #5f656d;
+
+  --rule: rgba(20, 23, 27, 0.13);
+  --rule-2: rgba(20, 23, 27, 0.3);
+
+  --accent: #0b6472;
+  --accent-soft: rgba(11, 100, 114, 0.09);
+  --accent-line: rgba(11, 100, 114, 0.35);
+
+  --invert-bg: #14171b;
+  --invert-ink: #f2efe7;
+
+  --panel: #14171b;
+  --panel-2: #1c2026;
+  --panel-edge: rgba(20, 23, 27, 0.9);
+  --panel-ink: #e9e5db;
+  --panel-ink-2: #a2a8b0;
+  --panel-ink-3: #8b939d;
+  --panel-rule: rgba(233, 229, 219, 0.12);
+
+  --code-key: #7ccfdd;
+  --code-str: #d8bd8c;
+  --code-num: #dca79c;
+  --code-com: #79818b;
+  --code-tag: #b9c7a3;
+
+  --inline-bg: rgba(20, 23, 27, 0.065);
+  --shadow: 0 24px 60px -28px rgba(20, 23, 27, 0.4);
+
+  --shell: 1180px;
+  --gutter: clamp(20px, 5vw, 60px);
+  --sect: clamp(64px, 8.5vw, 124px);
+  --head-h: 64px;
+  --radius: 3px;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --paper: #0c0e11;
+  --paper-2: #12151a;
+  --paper-3: #181c22;
+
+  --ink: #ece8de;
+  --ink-2: #b3b8bf;
+  --ink-3: #959ba3;
+
+  --rule: rgba(236, 232, 222, 0.14);
+  --rule-2: rgba(236, 232, 222, 0.32);
+
+  --accent: #5ccfdf;
+  --accent-soft: rgba(92, 207, 223, 0.11);
+  --accent-line: rgba(92, 207, 223, 0.4);
+
+  --invert-bg: #ece8de;
+  --invert-ink: #0c0e11;
+
+  --panel: #14171c;
+  --panel-2: #1d2128;
+  --panel-edge: rgba(236, 232, 222, 0.2);
+  --panel-ink: #ece8de;
+  --panel-ink-2: #aeb4bc;
+  --panel-ink-3: #8b939d;
+  --panel-rule: rgba(236, 232, 222, 0.13);
+
+  --inline-bg: rgba(236, 232, 222, 0.09);
+  --shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.85);
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --rule: rgba(20, 23, 27, 0.32);
+    --rule-2: rgba(20, 23, 27, 0.6);
+    --ink-3: #3f454d;
+  }
+
+  [data-theme='dark'] {
+    --rule: rgba(236, 232, 222, 0.34);
+    --rule-2: rgba(236, 232, 222, 0.62);
+    --ink-3: #c8cdd4;
+  }
+}

@@ -1,49 +1,48 @@
 # Design System
 
-<!-- impeccable:design-schema 1 -->
-
 ## World Thesis
-为 Go 模板语言 `templ` 打造的高性能工程师工作台与中文全景指南。拒绝通俗套壳的泛泛宣传，以严谨、深邃、高密度的现代开发者体验 (Developer Experience) 为基石，将 README 中的所有工程命令和开发流转转化为触手可及的交互控制台。
+
+把站点做成一份工程规格书：暖纸底色、发丝分隔线、衬线标题与等宽标注构成编辑式排版，页面中央的「编译接缝」把 `.templ` 源码与生成的 Go 代码并置，让产品价值本身成为主视觉。视觉语言服务于阅读与查阅，不做通用 SaaS 卡片堆叠。
 
 ## Color Palette
-- Theme: **Dark only**（2026-09-04 明确：全站固定暗色，无浅色主题与切换按钮）
-- `--bg-app`: `#08090A` (Deep navy void)
-- `--bg-surface`: `#101116` (Subtle elevated surface)
-- `--bg-surface-hover`: `#1C1E2B`
-- `--border-subtle`: `rgba(255, 255, 255, 0.06)`
-- `--border-strong`: `rgba(255, 255, 255, 0.18)`
-- `--text-primary`: `#F8FAFC` (High contrast >= 12:1)
-- `--text-secondary`: `#8A8F98`
-- `--text-muted`: `#62666D`
-- `--brand-blue`: `#00ADD8` (Official Go Cyan)
-- `--brand-ink`: `#062B33` (墨色，实心青底上的文字，保证 AA 对比)
-- `--accent-green`: `#30D158` (Success / compiled / tests passed)
-- `--accent-amber`: `#FF9F0A` (Flags / watch mode / warnings)
-- `--code-bg`: `#07080B`
+
+- 双主题：默认跟随系统，手动切换后写入 `localStorage`
+- 浅色：纸 `#F2EFE7`，次级纸 `#EAE6DC`，墨 `#14171B`
+- 深色：纸 `#0C0E11`，次级纸 `#12151A`，墨 `#ECE8DE`
+- 强调色：Go 青，浅色 `#0B6472`，深色 `#5CCFDF`，仅用于焦点、接缝光束与关键强调
+- 代码面板在两套主题中都保持石墨底 `#14171B` / `#14171C`，形成稳定的「代码材质」
+- 对比度：正文 ≥ 7:1，次级文字 ≥ 5:1，面板注释 ≥ 4.5:1
 
 ## Typography
-- Body & Interface: `system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif`
-- Code, Terminal & Metrics: `"JetBrains Mono", "SF Mono", "Fira Code", "Cascadia Code", Menlo, Consolas, monospace`
-- Numbers in tables & badges: `font-variant-numeric: tabular-nums`
-- Scale: `clamp(2.5rem, 5vw, 4rem)` display, `1rem` body (16px, line-height 1.6), `0.875rem` meta/mono.
-- Rules: No gradient text (per Craft Floor doctrine: emphasis through weight and scale).
 
-## Elevation & Depth
-- Layer 1 (Cards): Soft offset `0 4px 20px -2px rgba(0, 0, 0, 0.35)`, `1px solid var(--border-subtle)`
-- Layer 2 (Modals/Popovers): `0 20px 40px -10px rgba(0, 0, 0, 0.6)`
-- Focus Ring: `outline: 2px solid var(--brand-blue); outline-offset: 2px;`
+- 标题：自托管 Noto Serif SC 子集（OFL），单字重 500，仅覆盖站点标题用字
+- 正文：系统无衬线字体栈
+- 代码、元数据、行号：系统等宽字体栈
+- 字号使用 `clamp()` 在三档断点间连续变化；标题 `text-wrap: balance`，正文 `text-wrap: pretty`
 
-## Interaction & Affordances
-- One-click copy with instant toast confirmation
-- Live category filtering & instant keyword fuzzy search across all 17 tasks
-- Keyboard shortcuts: `Ctrl+K` / `⌘K` for Quick Search, `Esc` to close modal, `Ctrl+`` ` for terminal drawer
-- Responsive IDE demo player and interactive syntax tabs
-- Keyboard accessibility: unified `:focus-visible` ring, skip-to-content link, `scroll-margin` on anchors
+## Layout
 
-## Discipline (Hard Rules)
-- 品牌色一致性：全站仅 Go Cyan `#00add8` 一个强调色；绿/琥珀仅作运行状态语义色
-- 实心品牌底（按钮/执行键）必须用 `--brand-ink` 墨色文字保证 WCAG AA（`#062b33` 墨字）
-- 禁止装饰性序号与编号徽章（01/02、T-XX、FEATURE 01）：标题即导航
-- 装饰性状态点一律不用；仅 DAG 节点与任务表保留真实执行状态指示
-- 动效尊重 `prefers-reduced-motion`；玻璃导航尊重 `prefers-reduced-transparency`
-- 标题与副文案启用 `text-wrap: balance` 防孤字
+- 12 栏隐性网格，容器最大 1180px，栅格由发丝线与留白表达
+- 区块以 1px 顶部分隔线切分，节奏统一为 `clamp(64px, 8.5vw, 124px)`
+- 卡片不是浮层：代码与命令使用直角/微圆角面板，靠边线与底色区分层级
+
+## Motion
+
+- 首屏编译动效：逐行点亮源码，接缝光束下移，再逐行输出生成的 Go 代码
+- 区块进入：位移 14px 与透明度过渡，使用 `IntersectionObserver`，2.6 秒后兜底显示
+- 复制、主题切换、筛选只有状态反馈，不做装饰性动画
+- 全部动效在 `prefers-reduced-motion: reduce` 下关闭
+
+## Interaction
+
+- 任务索引支持即时搜索、分类筛选、整段复制与空状态重置
+- `⌘K / Ctrl+K` 打开命令面板，`/` 聚焦命令搜索，`Esc` 关闭
+- 语法示例为垂直标签页，支持方向键、Home、End 切换
+- 统一的 `:focus-visible` 焦点环，跳转链接，锚点滚动预留头部高度
+
+## Discipline
+
+- 强调色只出现一次语义：焦点与编译光束
+- 不使用渐变文字、玻璃拟态、装饰性编号徽章
+- 不引入任何第三方运行时资源；字体为自托管子集
+- 移动端单列、桌面端维持双栏对照，任何宽度不产生横向溢出
