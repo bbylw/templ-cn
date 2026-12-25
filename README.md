@@ -1,6 +1,6 @@
 # templ 站点
 
-为 Go 的 HTML 模板语言 [templ](https://github.com/a-h/templ) 构建的介绍页：解释它为什么是编译型模板，并收录上游 README 中的全部 21 条工程任务与命令。
+为 Go 的 HTML 模板语言 [templ](https://github.com/a-h/templ) 构建的介绍页：解释它为什么是编译型模板，并收录 templ 的全部 21 条工程任务与命令。
 
 线上地址：https://templ.ndjp.net
 
@@ -49,6 +49,6 @@ vite.config.ts        构建配置与任务注入插件
 
 推送到 `main` 后由 `.github/workflows/deploy.yml` 发布：`build` job 安装依赖、构建 `dist`、配置并上传 Pages artifact；`deploy` job 在 `github-pages` 环境中执行发布。自定义域名通过 `public/CNAME` 保留在产物里。
 
-## 内容来源
+## 版本与任务
 
-任务、命令与版本信息对齐上游 [a-h/templ](https://github.com/a-h/templ) 的 README 与 go.mod（v0.3.1118，Go 1.26）。页面在运行时只请求自身资源，不加载任何第三方脚本、字体或统计代码。
+任务、命令与版本信息对应 [a-h/templ](https://github.com/a-h/templ) 的 README 与 go.mod（v0.3.1118，Go 1.26）。页面在运行时只请求自身资源，不加载任何第三方脚本、字体或统计代码。

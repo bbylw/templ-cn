@@ -11,12 +11,12 @@ vite-plus（Vite + Rolldown）构建，pnpm 管理依赖，Node 26 运行时，T
 ## Users
 
 - 正在评估 Go 服务端渲染方案的开发者
-- 已经使用 templ、需要随时查阅上游工程任务与命令的贡献者
+- 已经使用 templ、需要随时查阅工程任务与命令的贡献者
 - 需要向团队解释 templ 编译模型与工具链的技术负责人
 
 ## Product Purpose
 
-把 templ 的核心主张讲清楚：模板在构建时编译成普通 Go 函数，类型检查覆盖模板本身，渲染直接写入 `io.Writer`。同时把上游 README 的 21 条工程任务整理成可搜索、可复制的命令索引。
+把 templ 的核心主张讲清楚：模板在构建时编译成普通 Go 函数，类型检查覆盖模板本身，渲染直接写入 `io.Writer`。同时把 templ 的 21 条工程任务整理成可搜索、可复制的命令索引。
 
 ## Positioning
 
@@ -29,7 +29,7 @@ vite-plus（Vite + Rolldown）构建，pnpm 管理依赖，Node 26 运行时，T
 
 ## Capabilities and Constraints
 
-- 覆盖上游 v0.3.1118 的全部 21 条任务，命令逐字对齐 README
+- 覆盖 v0.3.1118 的全部 21 条任务，命令逐字对齐 README
 - 任务支持关键词搜索、分类筛选与整段复制
 - 语法示例覆盖组件、属性、控制流与渲染
 - 不虚构命令、版本、性能数据或评测结论
@@ -42,7 +42,7 @@ vite-plus（Vite + Rolldown）构建，pnpm 管理依赖，Node 26 运行时，T
 
 ## Evidence on Hand
 
-- 上游 README、go.mod 与 releases 信息（v0.3.1118，Go 1.26，MIT）
+- templ 的 README、go.mod 与 releases 信息（v0.3.1118，Go 1.26，MIT）
 - templ.guide、pkg.go.dev、VS Code 扩展等公开链接
 
 ## Product Principles

@@ -64,14 +64,14 @@ export const tasks: Task[] = [
   {
     id: 'generate',
     name: 'generate',
-    desc: '用仓库内的 templ 运行代码生成，把 .templ 编译为普通 Go 文件。',
+    desc: '用项目内的 templ 运行代码生成，把 .templ 编译为普通 Go 文件。',
     cat: 'build',
     commands: ['go run ./cmd/templ generate -include-version=false'],
   },
   {
     id: 'test',
     name: 'test',
-    desc: '生成代码后运行仓库内全部 Go 测试。',
+    desc: '生成代码后运行全部 Go 测试。',
     cat: 'test',
     commands: ['version set', 'go run ./cmd/templ generate -include-version=false', 'go test ./...'],
   },
@@ -154,7 +154,7 @@ export const tasks: Task[] = [
   {
     id: 'fmt',
     name: 'fmt',
-    desc: '格式化仓库内全部 Go 与 templ 代码，保持团队风格一致。',
+    desc: '格式化全部 Go 与 templ 代码，保持团队风格一致。',
     cat: 'quality',
     commands: ['gofmt -s -w .', 'go run ./cmd/templ fmt .'],
   },
